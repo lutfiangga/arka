@@ -1,0 +1,24 @@
+---
+import Footer from '../components/Footer.astro';
+import HeroSection from '../components/HeroSection.astro';
+import KineticPhilosophy from '../components/KineticPhilosophy.astro';
+import LeadershipProof from '../components/LeadershipProof.astro';
+import Navbar from '../components/Navbar.astro';
+import TrainingZones from '../components/TrainingZones.astro';
+import Layout from '../layouts/Layout.astro';
+
+const title = 'ARKA — Futuristic Performance & Strength Club';
+const description =
+  'Klub kebugaran performa arsitektural di Jakarta dengan latihan kekuatan presisi, pengondisian metabolik, dan pemulihan termal.';
+---
+
+<Layout title={title} description={description}>
+  <Navbar />
+  <main id="konten">
+    <HeroSection />
+    <KineticPhilosophy />
+    <TrainingZones />
+    <LeadershipProof />
+  </main>
+  <Footer />
+</Layout>

@@ -1,0 +1,99 @@
+---
+import { Image } from 'astro:assets';
+import { TRAINING_ZONES } from '../data/gymData.ts';
+import { image } from '../lib/images.ts';
+---
+
+<section id="zona" class="bg-[#07080A] border-b border-white/10 py-20 lg:py-28">
+  <div class="max-w-[1440px] mx-auto px-6 lg:px-12">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 lg:mb-16">
+      <div class="max-w-2xl">
+        <p class="text-xs font-medium text-[#D4FF00] mb-3">Arsitektur Fasilitas</p>
+        <h2 class="font-display font-bold text-[clamp(2.25rem,4vw,3.5rem)] leading-[1.02] text-[#F4F5F7] text-balance">
+          Empat Zona Performa Spesifik
+        </h2>
+      </div>
+      <p class="text-sm text-[#949BA6] max-w-md">
+        Setiap lantai dirancang dengan akustik teredam, sirkulasi udara terfilter, dan peralatan standar kompetisi tanpa
+        penumpukan alat.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      {
+        TRAINING_ZONES.map((zone) => (
+          <article class={`reveal ${zone.spanClass} bg-[#0E1015] border border-white/10 flex flex-col justify-between overflow-hidden`}>
+            {zone.imagePath ? (
+              <div class="relative h-64 sm:h-72 lg:h-80 overflow-hidden bg-[#13161D]">
+                <Image
+                  src={image(zone.imagePath)}
+                  alt={`${zone.name} — ${zone.category} di ARKA SCBD Jakarta`}
+                  widths={[480, 768, 1024]}
+                  sizes={zone.spanClass === 'lg:col-span-2' ? '(min-width: 1024px) 66vw, 100vw' : '(min-width: 1024px) 33vw, 100vw'}
+                  class="w-full h-full object-cover transition-transform duration-500 hover:scale-[1.03]"
+                />
+                <div aria-hidden="true" class="absolute inset-0 bg-linear-to-t from-[#0E1015] via-transparent to-transparent opacity-80" />
+              </div>
+            ) : (
+              <div class="relative h-64 sm:h-72 lg:h-80 bg-[#0B0D12] border-b border-white/10 p-6 sm:p-8 flex flex-col justify-between bg-architectural-grid overflow-hidden">
+                <div class="flex items-center justify-between text-xs font-mono-tabular text-[#8D95A2]">
+                  <span>Protokol Evaluasi Kuartalan</span>
+                  <span class="text-[#D4FF00]">Dual Force-Plate 1000 Hz</span>
+                </div>
+
+                <div class="my-auto py-4">
+                  <svg viewBox="0 0 640 140" class="w-full h-28" aria-hidden="true">
+                    <line x1="0" y1="115" x2="640" y2="115" stroke="rgba(255,255,255,0.12)" stroke-width="1" />
+                    <line x1="0" y1="65" x2="640" y2="65" stroke="rgba(255,255,255,0.06)" stroke-dasharray="4 6" stroke-width="1" />
+                    <path
+                      d="M 10 115 C 85 115, 110 24, 175 24 C 240 24, 270 92, 335 78 C 400 64, 445 18, 515 28 C 565 35, 595 115, 630 115"
+                      fill="none"
+                      stroke="#D4FF00"
+                      stroke-width="2.5"
+                    />
+                    <path
+                      d="M 10 115 C 95 115, 125 48, 190 48 C 255 48, 285 102, 350 90 C 415 78, 460 40, 525 46 C 575 50, 600 115, 630 115"
+                      fill="none"
+                      stroke="rgba(244,245,247,0.35)"
+                      stroke-width="1.5"
+                    />
+                    <circle cx="175" cy="24" r="4" fill="#D4FF00" />
+                    <circle cx="515" cy="28" r="4" fill="#D4FF00" />
+                  </svg>
+                </div>
+
+                <dl class="grid grid-cols-3 gap-4 pt-3 border-t border-white/10 text-xs font-mono-tabular">
+                  <div>
+                    <dt class="text-[#8D95A2]">Peak Force</dt>
+                    <dd class="text-sm font-semibold text-[#F4F5F7]">3.420 N</dd>
+                  </div>
+                  <div>
+                    <dt class="text-[#8D95A2]">Asimetri L/R</dt>
+                    <dd class="text-sm font-semibold text-[#D4FF00]">1.4%</dd>
+                  </div>
+                  <div>
+                    <dt class="text-[#8D95A2]">VO2 Max</dt>
+                    <dd class="text-sm font-semibold text-[#F4F5F7]">58.4 mL/kg</dd>
+                  </div>
+                </dl>
+              </div>
+            )}
+
+            <div class="p-6 lg:p-8 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center gap-2.5 text-xs text-[#8D95A2] mb-3 font-mono-tabular">
+                  <span class="text-[#D4FF00]">{zone.index}.</span>
+                  <span aria-hidden="true">·</span>
+                  <span>{zone.category}</span>
+                </div>
+                <h3 class="font-display text-2xl sm:text-3xl font-bold text-[#F4F5F7] mb-3">{zone.name}</h3>
+                <p class="text-sm text-[#B8C0CC] leading-relaxed mb-6">{zone.description}</p>
+              </div>
+              <div class="pt-4 border-t border-white/10 text-xs text-[#8D95A2]">{zone.specs}</div>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

@@ -1,12 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { INITIAL_SESSIONS } from '../data/gymData';
+import { INITIAL_SESSIONS } from '../data/gymData.ts';
 import {
   calculateMembershipPrice,
   filterSessions,
   toggleSessionReservation,
   validateTrialForm,
-} from './gymLogic';
+} from './gymLogic.ts';
 
 test('filterSessions filters by discipline and day accurately', () => {
   const strengthOnly = filterSessions(INITIAL_SESSIONS, 'Strength', 'Semua');

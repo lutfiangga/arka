@@ -1,6 +1,0 @@
-{
-  "name": "ARKA — Futuristic Performance & Strength Club",
-  "description": "Klub kebugaran performa arsitektural di Jakarta dengan latihan kekuatan presisi, pengondisian metabolik, dan pemulihan termal.",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}

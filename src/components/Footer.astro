@@ -1,0 +1,80 @@
+---
+import { ArrowUp } from '@lucide/astro';
+
+const EXPLORE = [
+  { href: '#filosofi', label: 'Empat Pilar Latihan' },
+  { href: '#zona', label: 'Zona Performa' },
+  { href: '#jadwal', label: 'Jadwal Kelompok' },
+  { href: '#keanggotaan', label: 'Paket Keanggotaan' },
+];
+const CLUB = [
+  { href: '#pelatih', label: 'Standar & Hasil' },
+  { href: '#faq', label: 'Tanya Jawab' },
+  { href: '#daftar', label: 'Jadwalkan Uji Coba' },
+];
+const linkClass = 'hover:text-[#D4FF00] underline-offset-4 hover:underline transition-colors';
+---
+
+<footer class="bg-[#07080A] border-t border-white/10">
+  <div class="max-w-[1440px] mx-auto px-6 lg:px-12 grid gap-12 py-16 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-20">
+    <div>
+      <a href="#top" class="inline-flex items-center gap-3 text-[#F4F5F7] hover:text-[#D4FF00] transition-colors">
+        <svg class="w-6 h-6 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="2.75" y="2.75" width="18.5" height="18.5" stroke="currentColor" stroke-width="1.5"></rect>
+          <path d="M7 16L12 7.5L17 16M9.2 12.5H14.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"></path>
+        </svg>
+        <span class="font-display text-xl font-bold tracking-[0.04em]">ARKA</span>
+      </a>
+
+      <address class="not-italic mt-5 text-sm leading-relaxed text-[#949BA6] max-w-md">
+        Klub performa dan kekuatan arsitektural di District 8, Lot 28 SCBD, Jakarta Selatan 12190. Dirancang untuk latihan
+        beban terkalibrasi, pengondisian metabolik, dan pemulihan kontras termal.
+      </address>
+
+      <div class="mt-8 flex flex-wrap items-center gap-4">
+        <span class="font-mono-tabular text-[11px] tracking-[0.1em] text-[#8D95A2] uppercase">Operasional</span>
+        <span class="font-mono-tabular text-xs text-[#F4F5F7] bg-[#12151C] border border-white/15 px-3 py-1">
+          05:00 – 22:30 WIB · Senin–Minggu
+        </span>
+      </div>
+    </div>
+
+    <div class="grid gap-10 sm:grid-cols-2 lg:justify-items-end">
+      <nav aria-label="Eksplorasi">
+        <h2 class="font-mono-tabular text-[11px] tracking-[0.12em] text-[#8D95A2] uppercase">Eksplorasi</h2>
+        <ul class="mt-4 space-y-2.5 text-sm text-[#C5CBD4]">
+          {EXPLORE.map((l) => <li><a href={l.href} class={linkClass}>{l.label}</a></li>)}
+        </ul>
+      </nav>
+      <nav aria-label="Klub dan lokasi">
+        <h2 class="font-mono-tabular text-[11px] tracking-[0.12em] text-[#8D95A2] uppercase">Klub &amp; Lokasi</h2>
+        <ul class="mt-4 space-y-2.5 text-sm text-[#C5CBD4]">
+          {CLUB.map((l) => <li><a href={l.href} class={linkClass}>{l.label}</a></li>)}
+        </ul>
+      </nav>
+    </div>
+  </div>
+
+  <!-- SVG text scales to the container width: no fit-text JS, no layout shift. -->
+  <div class="max-w-[1440px] mx-auto px-6 lg:px-12 select-none" aria-hidden="true">
+    <svg viewBox="0 0 1000 205" class="w-full h-auto block">
+      <text x="0" y="190" font-size="250" textLength="1000" lengthAdjust="spacingAndGlyphs" fill="#1D2129" class="font-display" font-weight="700">ARKA CLUB</text>
+    </svg>
+  </div>
+
+  <div class="border-t border-white/10">
+    <div class="max-w-[1440px] mx-auto px-6 lg:px-12 py-6 flex flex-col gap-3 text-xs text-[#8D95A2] sm:flex-row sm:items-center sm:justify-between">
+      <span>© 2026 <span class="text-[#F4F5F7]">ARKA Performance Club</span></span>
+      <div class="flex items-center justify-between sm:justify-end gap-6">
+        <span class="font-mono-tabular text-[11px] tracking-[0.08em] uppercase text-[#8D95A2]">SCBD · Jakarta Selatan</span>
+        <a
+          href="#top"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 border border-white/15 font-mono-tabular text-[11px] tracking-[0.08em] uppercase text-[#F4F5F7] hover:border-[#D4FF00] hover:text-[#D4FF00] transition-colors"
+        >
+          <ArrowUp class="w-3 h-3" aria-hidden="true" />
+          <span>Top</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>

@@ -21,7 +21,6 @@ export interface TrainingZone {
   specs: string;
   description: string;
   imagePath: string | null;
-  aspectClass: string;
   spanClass: string;
 }
 
@@ -64,12 +63,12 @@ export interface AthleteTestimonial {
 }
 
 export const HERO_MEDIA = {
-  imagePath: '/src/assets/images/hero_arena_empty_1796370177436.jpg',
+  imagePath: 'hero_arena_empty_1796370177436.jpg',
   alt: 'Interior arena utama ARKA tanpa penghuni dengan pencahayaan linear arsitektural, dinding beton ekspos, dan jajaran rak squat kompetisi.',
 };
 
 export const LAB_HARDWARE_MEDIA = {
-  imagePath: '/src/assets/images/hardware_force_plate_1796370179360.jpg',
+  imagePath: 'hardware_force_plate_1796370179360.jpg',
   alt: 'Platform dual force-plate baja tertanam rata pada lantai beton bersama barbel kalibrasi hitam matte di ARKA.',
 };
 
@@ -132,8 +131,7 @@ export const TRAINING_ZONES: TrainingZone[] = [
     specs: '18 Rak Kustom · Pelat Kalibrasi · Lantai Peredam 40mm',
     description:
       'Ruang bebas distraksi dengan pencahayaan terarah, barbel kompetisi, dan pelat kalibrasi baja matte untuk fokus penuh pada teknik angkatan.',
-    imagePath: '/src/assets/images/zone_strength_vault_1796369537261.jpg',
-    aspectClass: 'aspect-[4/3]',
+    imagePath: 'zone_strength_vault_1796369537261.jpg',
     spanClass: 'lg:col-span-2',
   },
   {
@@ -144,8 +142,7 @@ export const TRAINING_ZONES: TrainingZone[] = [
     specs: '4 Jalur Sprint · Treadmill Lengkung · Concept2 Ergometer',
     description:
       'Zona metabolik bermandikan cahaya langit alami untuk sesi HYROX, sprint akselerasi, dan kerja kapasitas paru.',
-    imagePath: '/src/assets/images/zone_turf_empty_1796370178271.jpg',
-    aspectClass: 'aspect-[4/3]',
+    imagePath: 'zone_turf_empty_1796370178271.jpg',
     spanClass: 'lg:col-span-1',
   },
   {
@@ -156,8 +153,7 @@ export const TRAINING_ZONES: TrainingZone[] = [
     specs: 'Kolam Basalt 4°C · Sauna Cedar 92°C · Bilas Tekanan',
     description:
       'Arsitektur batu basalt gelap dan kayu cedar hangat untuk mengembalikan keseimbangan sistem saraf pasca-sesi intensitas tinggi.',
-    imagePath: '/src/assets/images/zone_recovery_empty_1796370178030.jpg',
-    aspectClass: 'aspect-[4/3]',
+    imagePath: 'zone_recovery_empty_1796370178030.jpg',
     spanClass: 'lg:col-span-1',
   },
   {
@@ -169,7 +165,6 @@ export const TRAINING_ZONES: TrainingZone[] = [
     description:
       'Laboratorium evaluasi fisik tertutup tempat setiap anggota menjalani pemetaan daya ledak, asimetri otot, dan profil aerobik setiap kuartal.',
     imagePath: null,
-    aspectClass: 'aspect-[4/3]',
     spanClass: 'lg:col-span-2',
   },
 ];
@@ -347,5 +342,51 @@ export const ATHLETE_TESTIMONIALS: AthleteTestimonial[] = [
     outcome: 'Waktu lari 10K turun 6 menit 15 detik dalam satu siklus 12 minggu',
     quote:
       'Perpaduan lintasan sprint 40 meter dan ruang pemulihan basalt 4°C membuat sesi latihan pagi sebelum jam kantor terasa efisien dan terukur.',
+  },
+];
+
+export interface FaqItem {
+  question: string;
+  answer: string;
+}
+
+export const CLUB_INFO = {
+  name: 'ARKA Performance Club',
+  streetAddress: 'District 8, Lot 28 SCBD',
+  locality: 'Jakarta Selatan',
+  region: 'DKI Jakarta',
+  postalCode: '12190',
+  country: 'ID',
+  // Approximate SCBD District 8 coordinates; replace with the exact pin before launch.
+  latitude: -6.2262,
+  longitude: 106.8083,
+  opens: '05:00',
+  closes: '22:30',
+};
+
+export const FAQ_ITEMS: FaqItem[] = [
+  {
+    question: 'Di mana lokasi ARKA Performance Club?',
+    answer:
+      'ARKA berada di District 8, Lot 28 SCBD, Jakarta Selatan 12190, dengan arena latihan seluas 2.400 m².',
+  },
+  {
+    question: 'Jam berapa ARKA buka?',
+    answer: 'ARKA buka setiap hari, Senin sampai Minggu, pukul 05:00 – 22:30 WIB.',
+  },
+  {
+    question: 'Berapa biaya keanggotaan ARKA?',
+    answer:
+      'Paket Foundation mulai Rp2.200.000 per bulan, Performance Rp3.400.000 per bulan, dan Apex Lab Rp5.800.000 per bulan. Pembayaran tahunan hemat 20%.',
+  },
+  {
+    question: 'Apakah ada uji coba gratis sebelum menjadi anggota?',
+    answer:
+      'Ya. Uji coba gratis berupa satu hari akses arena lengkap, orientasi 45 menit, dan pemetaan kekuatan awal bersama pelatih, tanpa kewajiban kontrak.',
+  },
+  {
+    question: 'Fasilitas apa saja yang tersedia di ARKA?',
+    answer:
+      'Strength Vault dengan 18 rak Eleiko, Conditioning Turf dengan lintasan sprint 40 meter, Thermal Recovery Suite dengan cold plunge 4°C dan sauna 92°C, serta Biomechanics & VO2 Lab dengan dual force-plate.',
   },
 ];

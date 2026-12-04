@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: var(--font-barlow);
+  --font-sans: var(--font-jakarta);
+  --font-mono: var(--font-jetbrains);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #07080a;
+    color: #f4f5f7;
+    overflow-x: clip;
+    scroll-behavior: smooth;
+    scroll-padding-top: 4rem;
+  }
+
+  body {
+    overflow-x: clip;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    outline-color: #d4ff00;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle architectural grid lines */
+.bg-architectural-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+/* Scroll-driven motion (replaces GSAP): no JS, compositor-only, skipped when unsupported or reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .scroll-progress {
+      animation: grow-x linear both;
+      animation-timeline: scroll(root);
+    }
+
+    .hero-parallax-media {
+      animation: hero-media linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 100vh;
+    }
+
+    .hero-parallax-content {
+      animation: hero-content linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 100vh;
+    }
+
+    .reveal {
+      animation: reveal ease-out both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+@keyframes grow-x {
+  from { scale: 0 1; }
+  to { scale: 1 1; }
+}
+
+@keyframes hero-media {
+  to { transform: scale(1.09) translateY(48px); }
+}
+
+@keyframes hero-content {
+  to { transform: translateY(-28px); opacity: 0.72; }
+}
+
+@keyframes reveal {
+  from { transform: translateY(28px); opacity: 0.85; }
+}

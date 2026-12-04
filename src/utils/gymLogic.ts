@@ -1,4 +1,4 @@
-import type { BillingCycle, DayOfWeek, Discipline, GymSession, PlanId } from '../data/gymData';
+import type { BillingCycle, DayOfWeek, Discipline, GymSession, PlanId } from '../data/gymData.ts';
 
 export interface TrialFormInput {
   fullName: string;

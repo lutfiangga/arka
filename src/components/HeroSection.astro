@@ -1,0 +1,83 @@
+---
+import { ArrowDownRight, ArrowRight } from '@lucide/astro';
+import { Image } from 'astro:assets';
+import { HERO_MEDIA, STUDIO_SPECS } from '../data/gymData.ts';
+import { image } from '../lib/images.ts';
+---
+
+<section id="top" class="relative pt-16 bg-[#07080A] overflow-hidden">
+  <div class="relative min-h-[68vh] lg:min-h-[75vh] flex items-end lg:items-center">
+    <div class="hero-parallax-media absolute inset-0 will-change-transform bg-[#0E1014]">
+      <Image
+        src={image(HERO_MEDIA.imagePath)}
+        alt={HERO_MEDIA.alt}
+        widths={[640, 960, 1280, 1920]}
+        sizes="100vw"
+        priority
+        class="w-full h-full object-cover object-center"
+      />
+      <div aria-hidden="true" class="absolute inset-0 bg-linear-to-r from-[#07080A] via-[#07080A]/80 to-[#07080A]/25"></div>
+      <div aria-hidden="true" class="absolute inset-0 bg-linear-to-t from-[#07080A] via-transparent to-[#07080A]/45"></div>
+    </div>
+
+    <div aria-hidden="true" class="absolute inset-0 bg-architectural-grid pointer-events-none opacity-65"></div>
+
+    <div class="hero-parallax-content relative z-10 w-full max-w-[1440px] mx-auto px-6 lg:px-12 py-14 lg:py-20">
+      <div class="max-w-3xl">
+        <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs sm:text-sm font-medium text-[#A3ABB7] mb-5">
+          <span>SCBD Jakarta Selatan</span>
+          <span aria-hidden="true" class="text-[#D4FF00]">·</span>
+          <span class="font-mono-tabular">05:00 – 22:30 WIB</span>
+          <span aria-hidden="true" class="hidden sm:inline text-[#D4FF00]">·</span>
+          <span class="hidden sm:inline">Klub Performa &amp; Kekuatan</span>
+        </div>
+
+        <h1
+          class="font-display font-bold text-[#F4F5F7] text-[clamp(2.85rem,6vw,5.15rem)] leading-[0.96] tracking-[-0.015em] text-balance mb-6"
+        >
+          Rekayasa Tubuh Untuk Performa Maksimal
+        </h1>
+
+        <p class="text-base sm:text-lg text-[#C5CBD4] leading-relaxed max-w-xl mb-9">
+          Ruang latihan arsitektural seluas 2.400 m² di SCBD Jakarta yang menggabungkan angkat beban terkalibrasi, lintasan
+          pengondisian metabolik, dan pemulihan kontras termal dalam satu ekosistem presisi.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-5">
+          <a
+            href="#daftar"
+            class="inline-flex items-center gap-2.5 px-7 py-3.5 text-sm font-semibold bg-[#D4FF00] text-[#07080A] hover:bg-[#E2FF4D] active:scale-[0.98] transition-all duration-150 whitespace-nowrap shrink-0"
+          >
+            <span>Mulai Uji Coba Gratis</span>
+            <ArrowRight class="w-4 h-4" aria-hidden="true" />
+          </a>
+
+          <a
+            href="#filosofi"
+            class="inline-flex items-center gap-2 px-4 py-3 text-sm font-medium text-[#F4F5F7] hover:text-[#D4FF00] transition-colors duration-150 whitespace-nowrap shrink-0"
+          >
+            <span>Eksplorasi Sistem Latihan</span>
+            <ArrowDownRight class="w-4 h-4" aria-hidden="true" />
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="relative z-10 border-t border-b border-white/10 bg-[#0B0C10]">
+    <dl
+      class="max-w-[1440px] mx-auto px-6 lg:px-12 grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-white/10"
+    >
+      {
+        STUDIO_SPECS.map((spec) => (
+          <div class="py-4 lg:py-5 px-4 lg:px-8 first:pl-0">
+            <dt class="text-xs text-[#8D95A2] mb-1">{spec.label}</dt>
+            <dd class="font-display text-xl sm:text-2xl lg:text-[1.75rem] font-semibold text-[#F4F5F7] tracking-tight font-mono-tabular whitespace-nowrap">
+              {spec.value}
+            </dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</section>
