@@ -39,7 +39,7 @@ SITE_URL=https://arka.club bun run build
 src/
 ├── pages/        # index.astro, robots.txt.ts, llms.txt.ts
 ├── layouts/      # Layout.astro — head, meta, JSON-LD
-├── components/   # Navbar, HeroSection, KineticPhilosophy, TrainingZones, LeadershipProof, Footer
+├── components/   # Navbar, HeroSection, KineticPhilosophy, TrainingZones, LeadershipProof, TrialSection, Footer
 ├── data/         # gymData.ts — konten (zona, paket, FAQ, testimoni)
 ├── utils/        # gymLogic.ts + test
 └── lib/          # helper gambar

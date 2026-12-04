@@ -1,0 +1,193 @@
+---
+import { ArrowRight } from '@lucide/astro';
+import { MEMBERSHIP_PLANS } from '../data/gymData.ts';
+
+const GOALS = [
+  'Kekuatan & Komposisi Tubuh',
+  'Kapasitas Aerobik & HYROX',
+  'Pemulihan Cedera & Mobilitas',
+  'Terapi Kontras & Umur Panjang',
+];
+---
+
+<section id="daftar" class="bg-[#07080A] border-b border-white/10 py-20 lg:py-28">
+  <div class="max-w-[1440px] mx-auto px-6 lg:px-12">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+      <div class="lg:col-span-5">
+        <p class="text-xs font-medium text-[#D4FF00] mb-3">Sesi Uji Coba &amp; Evaluasi Awal</p>
+        <h2
+          class="font-display font-bold text-[clamp(2.25rem,4vw,3.5rem)] leading-[1.02] text-[#F4F5F7] text-balance mb-5"
+        >
+          Jadwalkan Kunjungan Studio Anda
+        </h2>
+        <p class="text-base text-[#B8C0CC] leading-relaxed mb-8">
+          Dapatkan satu kali akses arena lengkap bersama sesi orientasi 45 menit dan pemetaan
+          kekuatan awal bersama pelatih kami sebelum berkomitmen pada keanggotaan.
+        </p>
+
+        <div class="border-t border-white/10 pt-6 space-y-4 text-sm text-[#949BA6]">
+          <div>
+            <span class="block text-xs text-[#8D95A2]">Lokasi Klub</span>
+            <span class="text-[#F4F5F7]">District 8, Lot 28 SCBD · Jakarta Selatan 12190</span>
+          </div>
+          <div>
+            <span class="block text-xs text-[#8D95A2]">Jam Operasional</span>
+            <span class="text-[#F4F5F7] font-mono-tabular">Senin – Minggu · 05:00 – 22:30 WIB</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7 bg-[#0E1015] border border-white/10 p-8 lg:p-10">
+        <form id="trial-form" novalidate class="space-y-6">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div>
+              <label for="trial-fullname" class="block text-xs font-medium text-[#D0D5DD] mb-2">
+                Nama Lengkap
+              </label>
+              <input
+                id="trial-fullname"
+                name="fullname"
+                type="text"
+                required
+                placeholder="Contoh: Reza Mahendra"
+                class="w-full px-4 py-3 text-sm bg-[#07080A] border border-white/15 text-[#F4F5F7] placeholder:text-[#5E6673] focus:border-[#D4FF00] focus:outline-none"
+              />
+              <p data-error="fullName" role="alert" class="hidden text-xs text-[#F87171] mt-1.5"></p>
+            </div>
+
+            <div>
+              <label for="trial-email" class="block text-xs font-medium text-[#D0D5DD] mb-2">
+                Alamat Email
+              </label>
+              <input
+                id="trial-email"
+                name="email"
+                type="email"
+                required
+                placeholder="nama@perusahaan.id"
+                class="w-full px-4 py-3 text-sm bg-[#07080A] border border-white/15 text-[#F4F5F7] placeholder:text-[#5E6673] focus:border-[#D4FF00] focus:outline-none"
+              />
+              <p data-error="email" role="alert" class="hidden text-xs text-[#F87171] mt-1.5"></p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div>
+              <label for="trial-phone" class="block text-xs font-medium text-[#D0D5DD] mb-2">
+                Nomor WhatsApp
+              </label>
+              <input
+                id="trial-phone"
+                name="phone"
+                type="tel"
+                required
+                placeholder="+62 812 3456 7890"
+                class="w-full px-4 py-3 text-sm bg-[#07080A] border border-white/15 text-[#F4F5F7] placeholder:text-[#5E6673] focus:border-[#D4FF00] focus:outline-none font-mono-tabular"
+              />
+              <p data-error="phone" role="alert" class="hidden text-xs text-[#F87171] mt-1.5"></p>
+            </div>
+
+            <div>
+              <label for="trial-plan" class="block text-xs font-medium text-[#D0D5DD] mb-2">
+                Paket Keanggotaan Pilihan
+              </label>
+              <select
+                id="trial-plan"
+                name="plan"
+                class="w-full px-4 py-3 text-sm bg-[#07080A] border border-white/15 text-[#F4F5F7] focus:border-[#D4FF00] focus:outline-none"
+              >
+                {
+                  MEMBERSHIP_PLANS.map((plan) => (
+                    <option value={plan.id} selected={plan.id === 'performance'}>
+                      {plan.name}
+                    </option>
+                  ))
+                }
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="trial-goal" class="block text-xs font-medium text-[#D0D5DD] mb-2">
+              Target Utama Latihan
+            </label>
+            <select
+              id="trial-goal"
+              name="goal"
+              class="w-full px-4 py-3 text-sm bg-[#07080A] border border-white/15 text-[#F4F5F7] focus:border-[#D4FF00] focus:outline-none"
+            >
+              {GOALS.map((goal) => <option>{goal}</option>)}
+            </select>
+          </div>
+
+          <div class="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <p class="text-xs text-[#8D95A2]">
+              Tanpa kewajiban kontrak. Formulir diteruskan ke WhatsApp kami.
+            </p>
+            <button
+              type="submit"
+              class="inline-flex items-center justify-center gap-2 px-7 py-3.5 text-xs font-semibold bg-[#D4FF00] text-[#07080A] hover:bg-[#E2FF4D] active:scale-[0.98] transition-all whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              <span>Kirim Permintaan Uji Coba</span>
+              <ArrowRight class="w-4 h-4" aria-hidden="true" />
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import type { PlanId } from '../data/gymData.ts';
+  import { MEMBERSHIP_PLANS } from '../data/gymData.ts';
+  import { validateTrialForm } from '../utils/gymLogic.ts';
+
+  // Nomor WhatsApp klub dalam format internasional (08123456789 → 628123456789).
+  const WA_NUMBER = '628123456789';
+
+  const form = document.getElementById('trial-form') as HTMLFormElement | null;
+
+  form?.addEventListener('submit', (event) => {
+    event.preventDefault();
+
+    const value = (id: string) =>
+      (document.getElementById(id) as HTMLInputElement | HTMLSelectElement).value;
+
+    const planId = value('trial-plan') as PlanId;
+    const { valid, errors } = validateTrialForm({
+      fullName: value('trial-fullname'),
+      email: value('trial-email'),
+      phone: value('trial-phone'),
+      goal: value('trial-goal'),
+      planId,
+    });
+
+    (['fullName', 'email', 'phone'] as const).forEach((key) => {
+      const input = document.getElementById(
+        key === 'fullName' ? 'trial-fullname' : key === 'email' ? 'trial-email' : 'trial-phone'
+      ) as HTMLInputElement;
+      const slot = form.querySelector<HTMLElement>(`[data-error="${key}"]`);
+      const message = errors[key];
+      if (slot) {
+        slot.textContent = message ?? '';
+        slot.classList.toggle('hidden', !message);
+      }
+      input.setAttribute('aria-invalid', String(Boolean(message)));
+    });
+
+    if (!valid) return;
+
+    const plan = MEMBERSHIP_PLANS.find((item) => item.id === planId);
+    const message = [
+      'Halo ARKA, saya ingin mendaftar uji coba gratis.',
+      `Nama: ${value('trial-fullname')}`,
+      `WhatsApp: ${value('trial-phone')}`,
+      `Email: ${value('trial-email')}`,
+      `Paket: ${plan?.name ?? '-'}`,
+      `Target latihan: ${value('trial-goal')}`,
+    ].join('\n');
+
+    window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(message)}`, '_blank', 'noopener');
+  });
+</script>
